@@ -2,6 +2,7 @@ import type { ChatMessagePromptProgress, ChatMessageTimings } from './chat';
 import type { DatabaseMessageExtra } from './database';
 import type { OpenAIToolDefinition } from './mcp';
 import type { Icon } from '@lucide/svelte';
+import type { MoeExpansionSettings } from '$lib/constants/moe-expansion.constants';
 import type { SETTING_CONFIG_DEFAULT, SETTINGS_SECTION_TITLES } from '$lib/constants';
 import type {
 	ParameterSource,
@@ -91,6 +92,8 @@ export interface SettingsChatServiceOptions {
 	enableThinking?: boolean;
 	// Reasoning effort level (low/medium/high/max) for thinking models
 	reasoningEffort?: ReasoningEffort;
+	// AgrillaMoE per-request MoE expansion override (static/liquid/off + params)
+	moeExpansion?: MoeExpansionSettings;
 	tools?: OpenAIToolDefinition[];
 	// Generation parameters
 	temperature?: number;

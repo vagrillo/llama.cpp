@@ -1043,6 +1043,7 @@ export class ChatService {
 			frequency_penalty,
 			max_tokens,
 			min_p,
+			moeExpansion,
 			onChunk,
 			onComplete,
 			onCompletionId,
@@ -1147,6 +1148,32 @@ export class ChatService {
 
 		if (reasoningBudgetTokens >= 0) {
 			requestBody.thinking_budget_tokens = reasoningBudgetTokens;
+		}
+
+		// AgrillaMoE: per-request MoE expansion override
+		if (moeExpansion && (moeExpansion.mode !== 'default' || moeExpansion.noPrefill)) {
+			if (moeExpansion.mode === 'static') {
+				requestBody.moe_experts = moeExpansion.experts;
+				requestBody.moe_expert_threshold = moeExpansion.threshold;
+				requestBody.moe_expert_layer_start = moeExpansion.layerStart;
+				requestBody.moe_expert_layer_end = moeExpansion.layerEnd;
+			} else if (moeExpansion.mode === 'liquid') {
+				requestBody.moe_liquid = true;
+				if (moeExpansion.liquidRules) {
+					requestBody.moe_liquid_rules = moeExpansion.liquidRules;
+				}
+				if (moeExpansion.liquidIndex) {
+					requestBody.moe_liquid_index = moeExpansion.liquidIndex;
+				}
+			} else if (moeExpansion.mode === 'off') {
+				requestBody.moe_no_expansion = true;
+			}
+			if (moeExpansion.attnFilter) {
+				requestBody.moe_attn_filter = moeExpansion.attnFilter;
+			}
+			if (moeExpansion.noPrefill) {
+				requestBody.moe_no_prefill = true;
+			}
 		}
 
 		// arms the budget sampler so reasoning can be ended at runtime via the control endpoint

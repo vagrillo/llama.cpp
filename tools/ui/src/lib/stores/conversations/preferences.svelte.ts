@@ -12,6 +12,11 @@
  */
 
 import { REASONING_EFFORT_DEFAULT_LOCALSTORAGE_KEY } from '$lib/constants';
+import {
+	MOE_DEFAULT_SETTINGS,
+	MOE_EXPANSION_LOCALSTORAGE_KEY
+} from '$lib/constants/moe-expansion.constants';
+import type { MoeExpansionSettings } from '$lib/constants/moe-expansion.constants';
 import { ReasoningEffort, ToolSource } from '$lib/enums';
 import { DatabaseService } from '$lib/services/database.service';
 // direct imports between stores, not via the barrel, to avoid circular deps
@@ -37,6 +42,28 @@ function saveReasoningEffortDefault(effort: ReasoningEffort): void {
 	if (typeof globalThis.localStorage === 'undefined') return;
 
 	localStorage.setItem(REASONING_EFFORT_DEFAULT_LOCALSTORAGE_KEY, effort);
+}
+
+/** Load the Turbo MoE expansion default from localStorage */
+function loadMoeExpansionDefault(): MoeExpansionSettings {
+	if (typeof globalThis.localStorage === 'undefined') return { ...MOE_DEFAULT_SETTINGS };
+
+	try {
+		const raw = localStorage.getItem(MOE_EXPANSION_LOCALSTORAGE_KEY);
+
+		return raw
+			? { ...MOE_DEFAULT_SETTINGS, ...(JSON.parse(raw) as Partial<MoeExpansionSettings>) }
+			: { ...MOE_DEFAULT_SETTINGS };
+	} catch {
+		return { ...MOE_DEFAULT_SETTINGS };
+	}
+}
+
+/** Persist the Turbo MoE expansion default to localStorage */
+function saveMoeExpansionDefault(settings: MoeExpansionSettings): void {
+	if (typeof globalThis.localStorage === 'undefined') return;
+
+	localStorage.setItem(MOE_EXPANSION_LOCALSTORAGE_KEY, JSON.stringify(settings));
 }
 
 /**
@@ -82,6 +109,9 @@ export class ConversationPreferences {
 
 	/** Global (non-conversation-specific) reasoning effort default */
 	pendingReasoningEffort = $state<ReasoningEffort>(loadReasoningEffortDefault());
+
+	/** Global (non-conversation-specific) Turbo MoE expansion settings */
+	pendingMoeExpansion = $state<MoeExpansionSettings>(loadMoeExpansionDefault());
 
 	private get _disabledToolCategories(): Set<ToolSource> {
 		return buildDisabledToolCategories(this.host.activeConversation);
@@ -259,6 +289,19 @@ export class ConversationPreferences {
 		await DatabaseService.updateConversation(this.host.activeConversation.id, {
 			reasoningEffort: effort
 		});
+	}
+
+	/**
+	 * Turbo MoE expansion settings: global default only (no per-conversation
+	 * override for now). DEFAULT mode sends nothing and the server decides.
+	 */
+	getMoeExpansion(): MoeExpansionSettings {
+		return this.pendingMoeExpansion;
+	}
+
+	async setMoeExpansion(settings: MoeExpansionSettings): Promise<void> {
+		this.pendingMoeExpansion = settings;
+		saveMoeExpansionDefault(settings);
 	}
 
 	async toggleCategory(source: ToolSource): Promise<void> {

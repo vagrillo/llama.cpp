@@ -280,6 +280,17 @@ export interface ApiChatCompletionRequest {
 	tools?: ApiChatCompletionTool[];
 	// Reasoning parameters
 	reasoning_format?: string;
+	// AgrillaMoE per-request MoE expansion override
+	moe_experts?: number;
+	moe_expert_threshold?: number;
+	moe_expert_layer_start?: number;
+	moe_expert_layer_end?: number;
+	moe_liquid?: boolean;
+	moe_liquid_rules?: string;
+	moe_liquid_index?: string;
+	moe_attn_filter?: 'all' | 'full' | 'linear';
+	moe_no_expansion?: boolean;
+	moe_no_prefill?: boolean;
 	// Generation parameters
 	temperature?: number;
 	max_tokens?: number;

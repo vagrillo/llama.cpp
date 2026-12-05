@@ -400,6 +400,13 @@ class ChatStore implements ChatStreamHost, ChatFlowsHost {
 			if (effort !== ReasoningEffort.OFF) apiOptions.reasoningEffort = effort;
 		}
 
+		// AgrillaMoE: per-request MoE expansion override (turbo menu)
+		const moe = conversationsStore.preferences.getMoeExpansion();
+
+		if (moe.mode !== 'default' || moe.noPrefill) {
+			apiOptions.moeExpansion = moe;
+		}
+
 		if (hasValue(currentConfig.temperature))
 			apiOptions.temperature = Number(currentConfig.temperature);
 

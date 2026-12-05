@@ -3,6 +3,7 @@
 	import type { ModelItem } from './utils';
 	import { ChevronDown, Lightbulb, Loader2 } from '@lucide/svelte';
 	import {
+		ChatFormActionAddMoeSubmenu,
 		ChatFormActionAddReasoningSubmenu,
 		DialogModelInformation,
 		DropdownMenuSearchable,
@@ -352,6 +353,8 @@
 					</DropdownMenu.Sub>
 
 					<ChatFormActionAddReasoningSubmenu />
+
+					<ChatFormActionAddMoeSubmenu />
 				</DropdownMenu.Content>
 			</DropdownMenu.Root>
 		{:else}

@@ -228,6 +228,8 @@ export { default as ChatFormActionAddToolsSubmenu } from './ChatForm/ChatFormAct
  * Only visible when the current model supports thinking.
  */
 export { default as ChatFormActionAddReasoningSubmenu } from './ChatForm/ChatFormActions/ChatFormActionAdd/ChatFormActionAddReasoningSubmenu.svelte';
+export { default as ChatFormActionAddMoeSubmenu } from './ChatForm/ChatFormActions/ChatFormActionAdd/ChatFormActionAddMoeSubmenu.svelte';
+export { default as ChatFormActionMoeSettingsDialog } from './ChatForm/ChatFormActions/ChatFormActionAdd/ChatFormActionMoeSettingsDialog.svelte';
 
 /**
  * Compact context-usage gauge with per-turn and cumulative breakdown in the tooltip.
