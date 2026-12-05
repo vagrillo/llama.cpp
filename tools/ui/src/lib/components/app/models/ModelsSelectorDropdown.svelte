@@ -358,6 +358,7 @@
 				</DropdownMenu.Content>
 			</DropdownMenu.Root>
 		{:else}
+			<DropdownMenu.Root bind:open={isOpen}>
 			<Tooltip.Root>
 				<Tooltip.Trigger>
 					<!-- prevent another nested button element -->
@@ -376,7 +377,6 @@
 								isOpen && 'text-foreground'
 							]}
 							disabled={disabled || ms.updating}
-							onclick={() => ms.handleOpenChange(true)}
 							style="max-width: min(calc(100cqw - 6.5rem), 32rem)"
 						>
 							<MODEL_SELECTOR_ICON class="h-3.5 w-3.5 shrink-0" />
@@ -407,6 +407,13 @@
 					</Tooltip.Content>
 				{/if}
 			</Tooltip.Root>
+
+			<DropdownMenu.Content align="start" class="w-52">
+				<ChatFormActionAddReasoningSubmenu />
+
+				<ChatFormActionAddMoeSubmenu />
+			</DropdownMenu.Content>
+			</DropdownMenu.Root>
 		{/if}
 	{/if}
 </div>

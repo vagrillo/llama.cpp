@@ -89,9 +89,8 @@
 			</Sheet.Header>
 
 			<div class="flex flex-col gap-1 px-1.5 pb-2">
-				{#if reasoning.modelSupportsThinking}
-					<Collapsible.Root
-						onOpenChange={(open) => (reasoningExpanded = open)}
+				<Collapsible.Root
+					onOpenChange={(open) => (reasoningExpanded = open)}
 						open={reasoningExpanded}
 					>
 						<Collapsible.Trigger class={sheetItemClass}>
@@ -146,7 +145,6 @@
 							</div>
 						</Collapsible.Content>
 					</Collapsible.Root>
-				{/if}
 
 				<Collapsible.Root
 					onOpenChange={(open) => (moeExpanded = open)}
